@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#2a1311" />
+    <meta name="description" content="자개 문양 블록을 놓아 줄을 지우는 퍼즐 게임" />
+    <title>자개 블록</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <style>
+      html, body { margin: 0; height: 100%; background: #2a1311; overflow: hidden; }
+      body { background: radial-gradient(120% 90% at 50% 20%, #3b1a15 0%, #2a1311 55%, #170a09 100%) fixed; }
+      .frame {
+        position: fixed; inset: 0; margin: auto; display: block; border: 0;
+        width: min(100vw, calc(100dvh * 9 / 16)); height: 100dvh;
+        background: #2a1311;
+      }
+      @media (min-aspect-ratio: 10/16) {
+        .frame { box-shadow: 0 0 0 1px rgba(184, 145, 90, 0.35), 0 18px 60px rgba(0, 0, 0, 0.55); }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <iframe class="frame" src="./game.html" title="자개 블록" allow="autoplay; fullscreen; web-share; clipboard-write"></iframe>
+    </main>
+    <script>
+      // 키보드(Esc 등)가 늘 게임에 가게: 처음과 바깥을 눌렀을 때 틀에 초점을 줘요.
+      var f = document.querySelector('.frame');
+      var focus = function () { try { f.contentWindow.focus(); } catch (e) {} };
+      f.addEventListener('load', focus);
+      document.addEventListener('pointerdown', function (e) { if (e.target !== f) focus(); });
+      window.addEventListener('focus', focus);
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); });
+      }
+    </script>
+  </body>
+</html>
