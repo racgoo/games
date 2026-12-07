@@ -33,9 +33,8 @@
       f.addEventListener('load', focus);
       document.addEventListener('pointerdown', function (e) { if (e.target !== f) focus(); });
       window.addEventListener('focus', focus);
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); });
-      }
+      // 오프라인용 서비스 워커는 게임(틀 안 페이지)이 다 열리기를 기다리지 않고 바로 등록해요.
+      if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(function () {});
     </script>
   </body>
 </html>
