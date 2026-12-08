@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>자개 블록 - 토스에서 열기</title>
+<meta property="og:title" content="자개 블록">
+<meta property="og:description" content="토스 앱에서 바로 하는 무료 게임이에요.">
+<meta property="og:image" content="https://racgoo.github.io/games/jagaeblock/icons/icon-512.png">
+<style>
+:root{--bg:#f7f8fa;--fg:#191f28;--sub:#4e5968;--btn:#3182f6}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center}
+main{max-width:360px;padding:24px 16px;text-align:center}
+img{width:96px;height:96px;border-radius:22px}
+h1{font-size:22px;margin:16px 0 8px}
+p{color:var(--sub);line-height:1.6;margin:0 0 20px}
+a.btn{display:block;background:var(--btn);color:#fff;text-decoration:none;font-weight:600;padding:14px;border-radius:12px;margin-bottom:10px}
+a.sub{color:var(--sub);font-size:14px}
+</style></head>
+<body><main>
+<img src="../../jagaeblock/icons/icon-512.png" alt="">
+<h1>자개 블록</h1>
+<p>토스 앱에서 열려요.<br>열리지 않으면 아래 단추를 눌러 주세요.</p>
+<a class="btn" id="open" href="intoss://jagaeblock">토스에서 열기</a>
+<a class="sub" id="store" href="https://toss.im">토스 앱이 없나요? 토스 받기</a>
+</main>
+<script>
+(function(){
+  var ua = navigator.userAgent;
+  var android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua);
+  var store = android ? 'https://play.google.com/store/apps/details?id=viva.republica.toss'
+            : ios ? 'https://apps.apple.com/kr/app/id839333328' : 'https://toss.im';
+  document.getElementById('store').href = store;
+  var link = android
+    ? 'intent://jagaeblock#Intent;scheme=intoss;package=viva.republica.toss;S.browser_fallback_url=' + encodeURIComponent(store) + ';end'
+    : 'intoss://jagaeblock';
+  document.getElementById('open').href = link;
+  if (android || ios) setTimeout(function(){ location.href = link; }, 300);
+})();
+</script>
+</body></html>
